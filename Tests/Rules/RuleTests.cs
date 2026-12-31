@@ -140,7 +140,7 @@ namespace RuleTests
         private static void Speed(float slider, int percent, double gain)
         {
             Check.Equal(percent, ImmunitySpeed.ClampPercent(slider), "setting");
-            Check.Near(gain, ImmunitySpeed.GainPerDay(slider), Tolerance, "gain per day");
+            Check.Near(gain, ImmunitySpeed.GainPerDay(0.35f, slider), Tolerance, "gain per day");
         }
 
         private static RaidValues Original(float chance, float wait) =>

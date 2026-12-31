@@ -2,7 +2,7 @@
 
 The rules that can be checked by calling the built mod, without opening RimWorld. Written from the spec, before the code. Each row has one test in `RuleTests.cs`, with the same ID; the runner fails when a row has no test.
 
-Spec: `docs/PRD.md`, sections 6 and 7. Immunity gain is per day, before the patient's own speed and luck (0.35 is "35% a day"). "Wait" is the shortest time, in days, before the raid can come again; 0 is no wait. Compare decimals within 0.0001.
+Spec: `docs/PRD.md`, sections 6 and 7. Immunity gain is per day, before the patient's own speed and luck (0.35 is "35% a day"). The rule is handed the gain at 100% as read from the game; every case hands it 0.35. "Wait" is the shortest time, in days, before the raid can come again; 0 is no wait. Compare decimals within 0.0001.
 
 "Tagged and checking `Raid`" means both halves the game needs for one raid to hold back another: the raid carries the tag `Raid` once, and it is one of the tags the raid checks before it comes.
 

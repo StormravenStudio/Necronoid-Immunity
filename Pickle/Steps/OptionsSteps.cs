@@ -41,6 +41,10 @@ namespace NecronoidImmunity.Steps
         private static byte[] fileBefore;
         private static bool fileKept;
 
+        /// <summary>The options the game held when the file was kept.</summary>
+        private static bool raidsBefore;
+        private static int speedBefore;
+
         private static NecronoidImmunitySettings readBack;
 
         [AfterScenario]
@@ -73,8 +77,9 @@ namespace NecronoidImmunity.Steps
                 }
                 fileKept = false;
 
-                // Defs stay changed across save loads, so later scenarios get the defaults.
-                NecronoidImmunityMod.Settings.ResetToDefaults();
+                // Defs stay changed across save loads, so later scenarios get the player's options back.
+                NecronoidImmunityMod.Settings.rarerSwarmRaids = raidsBefore;
+                NecronoidImmunityMod.Settings.immunitySpeedPercent = speedBefore;
                 DefSettings.Apply();
             });
         }
@@ -257,6 +262,8 @@ namespace NecronoidImmunity.Steps
             }
             string path = SettingsFile();
             fileBefore = File.Exists(path) ? File.ReadAllBytes(path) : null;
+            raidsBefore = NecronoidImmunityMod.Settings.rarerSwarmRaids;
+            speedBefore = NecronoidImmunityMod.Settings.immunitySpeedPercent;
             fileKept = true;
         }
 

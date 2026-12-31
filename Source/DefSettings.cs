@@ -14,6 +14,10 @@ namespace NecronoidImmunity
         /// <summary>The raids as Fetid Corpses had them, read before this mod first changed them.</summary>
         private static readonly Dictionary<IncidentDef, RaidValues> Originals = new Dictionary<IncidentDef, RaidValues>();
 
+        /// <summary>The infection's immunity gain at 100%, read before this mod first changed it.</summary>
+        private static readonly Dictionary<HediffCompProperties_Immunizable, float> OriginalGains =
+            new Dictionary<HediffCompProperties_Immunizable, float>();
+
         private static readonly HashSet<string> Warned = new HashSet<string>();
 
         /// <summary>The game works out once which incidents a Def's refireCheckTags point at.</summary>
@@ -39,7 +43,13 @@ namespace NecronoidImmunity
                 return;
             }
 
-            immunizable.immunityPerDaySick = ImmunitySpeed.GainPerDay(percent);
+            if (!OriginalGains.TryGetValue(immunizable, out float original))
+            {
+                original = immunizable.immunityPerDaySick;
+                OriginalGains.Add(immunizable, original);
+            }
+
+            immunizable.immunityPerDaySick = ImmunitySpeed.GainPerDay(original, percent);
         }
 
         private static void ApplyRaids(bool rarer)
