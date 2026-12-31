@@ -1,10 +1,10 @@
 # Necronoid Immunity: Product Requirements Document
 
-**Status:** Approved by the owner on 2026-12-30, from the findings of an investigation. A playtest comes before any release.
+**Status:** Approved by the owner on 2026-12-30, from the findings of an investigation. A playtest comes before any release. The two options in section 7 were added on 2026-12-31 (change requests C1 and C2, approved by the owner); they are planned and not built yet.
 
 ## 1. Summary
 
-A small mod with no code that lets colonists survive the Necronoid infection from The Army Of Fetid Corpses (Continued) without the vaccine. Immunity builds over time, as with flu, and tending keeps the patient alive until it's complete.
+A small mod that lets colonists survive the Necronoid infection from The Army Of Fetid Corpses (Continued) without the vaccine. Immunity builds over time, as with flu, and tending keeps the patient alive until it's complete. It can also make the Fetid Corpses swarm raids rarer, and both things can be adjusted on its options page.
 
 ## 2. Why
 
@@ -17,13 +17,16 @@ The goal is an infection that can be survived without the vaccine. Fetid Corpses
 - The infection stays dangerous: a patient nobody tends almost always dies. (By calculation, a super-immune colonist in a hospital bed can just make it.)
 - It works the same with or without Necro Infection Balance Patch.
 - The infection's description no longer says only a vaccine can cure it.
+- The five swarm raids come less often, with a switch to get the original raids back.
+- The player can set how fast immunity builds.
 
 ## 4. Non-goals
 
 - No change to the vaccine: it still works as in Fetid Corpses.
-- No change to how often Fetid Corpses' raids come in this version.
+- No change to what the swarm raids bring, and no change to the game's normal raids.
+- No change to Fetid Corpses' other events (ships, flesh pits, fallout) or to its scenario that sends a horde every 7 days.
 - Better tending doesn't make immunity itself rise faster. It only slows the infection.
-- No options page and no code.
+- No Harmony.
 
 ## 5. Platform and dependencies
 
@@ -32,7 +35,8 @@ The goal is an infection that can be survived without the vaccine. Fetid Corpses
 | RimWorld version | 1.7 only (studio policy) |
 | Hard dependency | The Army Of Fetid Corpses (Continued), `zal.taofc` |
 | Soft dependency | Loads after Necro Infection Balance Patch, `lavarius.necroinf.balance`, when it's present |
-| Harmony | Not needed (no code) |
+| Harmony | Not needed |
+| Code | The options page and applying its two settings to the Defs. The infection changes stay XML |
 | DLC | None required |
 
 ## 6. The numbers
@@ -60,10 +64,36 @@ What the finished patch did in the game on 2026-12-31, with the patient in a hos
 
 The final numbers depend on the playtest.
 
-## 7. Other authors' work
+## 7. Options
 
-Nothing is copied from either mod. This one changes Fetid Corpses' infection while the game loads. Two of the numbers (45% and 85%) are the same as in Necro Infection Balance Patch; the text is our own.
+Under Options, Mod settings, Necronoid Immunity. A change applies at once, without restarting.
 
-## 8. Risks
+### 7.1 Rarer swarm raids (on/off, on by default)
 
-If Fetid Corpses changes this infection, the mod has to be checked again. See [connected-mods.md](connected-mods.md).
+| Raid | Original chance / wait | With the option on |
+|---|---|---|
+| `Necronoid_Horde` | 5.0 / 1 day | 1.5 / 8 days |
+| `Necronoid_CenterDropRaid` | 5.0 / 1 day | 1.5 / 8 days |
+| `HowlingSpiders_SilentRaid` | 5.0 / none | 1.0 / 8 days |
+| `Wendigo_SilentRaid` | 2.0 / none | 0.8 / 10 days |
+| `Chupacabras_SilentRaid` | 1.2 / none | 0.5 / 10 days |
+
+"Chance" is the weight the storyteller gives the raid against its other events. "Wait" is the shortest time before the same raid can come again.
+
+With the option on, the five also share the `Raid` tag, so none of them comes while another of the five is within its wait. A raid waits its own number of days after any of the five.
+
+The other mod's page also says these raids won't come during a normal raid's cooldown. In the game, normal raids don't carry that tag, so the tag alone doesn't do that. We leave normal raids out: counting them would make swarm raids wait 8 to 10 days after every normal raid, and they would hardly come at all (question 3 for the customer).
+
+Off puts every value back to Fetid Corpses' own. The originals are read from the game when it starts, not written into our code.
+
+### 7.2 Immunity speed (slider, 50% to 200%, in steps of 10%, 100% by default)
+
+It multiplies the immunity gain in section 6 (35% a day at 100%). It applies to colonists who are already infected. The page says that from about 150% even an untended colonist may survive, and that at 50% average tending only just saves one (both by calculation).
+
+## 8. Other authors' work
+
+Nothing is copied from either mod. This one changes Fetid Corpses' infection while the game loads, and its swarm raid numbers while the game runs. Two of the infection numbers (45% and 85%) and the raid numbers with the option on are the same as on Necro Infection Balance Patch's page; the text is our own.
+
+## 9. Risks
+
+If Fetid Corpses changes this infection or these raids, the mod has to be checked again. A raid that's gone is skipped with one warning in the log. See [connected-mods.md](connected-mods.md).
