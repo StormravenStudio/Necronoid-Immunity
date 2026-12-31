@@ -57,7 +57,7 @@ Growth was 45% in the first test version. That was too easy: any tend above 53% 
 
 "Average tending" is 42%: Medical skill 5 gives 70%, times herbal medicine's 60%. Each real tend lands up to 25 points above or below, and lasts 15 hours.
 
-What should happen, by calculation, with the patient in a hospital bed. "Luck" is the game's own 0.8 to 1.2 on each patient's immunity:
+What it did in the game on 2026-12-31, with the patient in a hospital bed and every tend held at the same quality, with and without Necro Infection Balance Patch. "Luck" is the game's own 0.8 to 1.2 on each patient's immunity:
 
 | Patient | Infection at the start | Luck | Result |
 |---|---|---|---|
