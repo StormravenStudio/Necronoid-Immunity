@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModMetaData>
+  <packageId>stormravenstudio.necronoidimmunity</packageId>
+  <name>Necronoid Immunity</name>
+  <author>Stormraven Studios</author>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Lets colonists survive the Necronoid infection from The Army Of Fetid Corpses (Continued) without the vaccine.
+
+In that mod an infected colonist never builds any immunity, so only the vaccine saves them. With this mod, immunity builds over time, as it does with flu, and tending keeps the patient alive until it's complete.
+
+It's still dangerous. A patient nobody tends dies, and poor tending can lose an unlucky one. The vaccine works as before.
+
+Requires The Army Of Fetid Corpses (Continued). No DLC needed.</description>
+  <modDependencies>
+    <li>
+      <packageId>zal.taofc</packageId>
+      <displayName>The Army Of Fetid Corpses (Continued)</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3597124120</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>zal.taofc</li>
+    <li>lavarius.necroinf.balance</li>
+  </loadAfter>
+</ModMetaData>
