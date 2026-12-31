@@ -27,6 +27,13 @@
 		<value><immunityPerDaySick>0.35</immunityPerDaySick></value>
 	</Operation>
 
+	<!-- The health tab shows severity as a share of this, and the parasites hatch at 0.87. With 1 the
+	     player sees the real figure, the same with or without the other mod. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/lethalSeverity</xpath>
+		<value><lethalSeverity>1</lethalSeverity></value>
+	</Operation>
+
 	<!-- The original text says only a vaccine can cure it, which is no longer true. -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/description</xpath>
