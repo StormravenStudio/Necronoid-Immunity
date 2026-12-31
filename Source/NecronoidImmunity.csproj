@@ -1,0 +1,39 @@
+<Project>
+
+  <!-- This mod is XML only: there is no code and no DLL. The project exists so that
+       "dotnet build" here copies the mod into the game's Mods folder, as in our other mods.
+       The SDK is imported by hand so that Build can be replaced after it: nothing is
+       compiled, while restore still works. -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <RimWorldModsPath Condition="'$(RimWorldModsPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods</RimWorldModsPath>
+    <ModPublishDir>$(RimWorldModsPath)\NecronoidImmunity</ModPublishDir>
+  </PropertyGroup>
+
+  <Target Name="Build">
+    <ItemGroup>
+      <AboutFiles Include="$(ProjectDir)..\About\**\*.*" />
+      <DefsFiles Include="$(ProjectDir)..\Defs\**\*.*" />
+      <TextureFiles Include="$(ProjectDir)..\Textures\**\*.*" />
+      <PatchesFiles Include="$(ProjectDir)..\Patches\**\*.*" />
+      <LanguagesFiles Include="$(ProjectDir)..\Languages\**\*.*" />
+      <PickleFiles Include="$(ProjectDir)..\Pickle\**\*.*" Exclude="$(ProjectDir)..\Pickle\Steps\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AboutFiles)" DestinationFolder="$(ModPublishDir)\About\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(DefsFiles)" DestinationFolder="$(ModPublishDir)\Defs\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(TextureFiles)" DestinationFolder="$(ModPublishDir)\Textures\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(PatchesFiles)" DestinationFolder="$(ModPublishDir)\Patches\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(LanguagesFiles)" DestinationFolder="$(ModPublishDir)\Languages\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <!-- Pickle in-game tests: only the Pickle mod reads this folder. -->
+    <Copy SourceFiles="@(PickleFiles)" DestinationFolder="$(ModPublishDir)\Pickle\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Copied the mod to $(ModPublishDir)" />
+  </Target>
+
+</Project>
