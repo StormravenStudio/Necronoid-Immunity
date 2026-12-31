@@ -4,7 +4,7 @@ A small RimWorld mod that lets colonists survive the Necronoid infection from Th
 
 In that mod an infected colonist never builds any immunity, so only the vaccine saves them. With this one, immunity builds over time, as it does with flu, and tending keeps the patient alive until it's complete.
 
-It's still dangerous. A patient nobody tends dies, and poor tending can lose an unlucky one. The vaccine works as before.
+It's still dangerous. A patient nobody tends almost always dies, and poor tending can lose an unlucky one. The vaccine works as before.
 
 In development. The full product requirements are in [docs/PRD.md](docs/PRD.md).
 
@@ -15,6 +15,8 @@ In development. The full product requirements are in [docs/PRD.md](docs/PRD.md).
 - No DLC needed, and no Harmony: the mod has no code.
 
 Necro Infection Balance Patch isn't needed. If you use it, load this mod after it.
+
+The mod can be added to a running colony. Before removing it, cure anyone who is infected: they go back to needing the vaccine.
 
 ## Credits
 
