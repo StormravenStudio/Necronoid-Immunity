@@ -13,8 +13,9 @@ The goal is an infection that can be survived without the vaccine. Fetid Corpses
 ## 3. Goals
 
 - An infected colonist builds immunity, in bed or up and about.
-- A colonist who is tended reasonably well survives without the vaccine.
-- The infection stays dangerous: a patient nobody tends almost always dies. (By calculation, a super-immune colonist in a hospital bed can just make it.)
+- An average doctor (Medical skill 5) with herbal medicine can bring a colonist through without the vaccine, if they keep tending for 2 to 3 days. One tend only buys time, even when the infection is caught early.
+- The infection stays dangerous: a patient nobody tends dies. (By calculation, at the default settings even a super-immune colonist in a hospital bed does.)
+- What speeds up immunity, such as a good bed or a moral guide's Preach Health, improves the odds but doesn't replace a doctor.
 - It works the same with or without Necro Infection Balance Patch.
 - The infection's description no longer says only a vaccine can cure it.
 - The five swarm raids come less often, with a switch to get the original raids back.
@@ -48,19 +49,24 @@ The health tab shows severity as a share of the infection's "lethal severity". F
 | | Fetid Corpses | This mod |
 |---|---|---|
 | Immunity gain while sick | switched off | on, 35% a day before the patient's own speed and luck |
-| Infection grows, per day | 84% | 45% |
+| Infection grows, per day | 84% | 60% |
 | Tending takes off, per day, at 100% quality | 53% | 85% |
 | Lethal severity (what 100% on the health tab means) | 1.5 | 1 |
 
-What the finished patch did in the game on 2026-12-31, with the patient in a hospital bed, with and without Necro Infection Balance Patch:
+Growth was 45% in the first test version. That was too easy: any tend above 53% quality shrank the infection, so one tend cured a case caught early. At 60%, tending alone has to average above 71%, and herbal medicine can't go over 70%. Better medicine with a good doctor still can.
 
-| Patient | Result |
-|---|---|
-| Steady 40% tending, infection at 30% to start | cured after 69 to 71 hours |
-| The same, with the unluckiest immunity roll | cured after about 85 hours |
-| Steady 20% tending, infection at 13% to start | cured after 78 to 81 hours |
-| The same, with the unluckiest immunity roll | dies after 63 hours |
-| Never tended, infection at 13% to start | dies after about 40 hours |
+"Average tending" is 42%: Medical skill 5 gives 70%, times herbal medicine's 60%. Each real tend lands up to 25 points above or below, and lasts 15 hours.
+
+What should happen, by calculation, with the patient in a hospital bed. "Luck" is the game's own 0.8 to 1.2 on each patient's immunity:
+
+| Patient | Infection at the start | Luck | Result |
+|---|---|---|---|
+| Never tended | 1% | best | dies after about 34 hours |
+| One 56% tend, then nothing | 1% | average | dies after about 46 hours |
+| Kept tended at 42% | 1% | average | cured after about 69 hours |
+| Kept tended at 42% | 1% | worst | cured after about 87 hours |
+| Kept tended at 42% | 40% (caught late) | average | dies after about 46 hours |
+| Kept tended at only 20% | 1% | average | dies after about 48 hours |
 
 The final numbers depend on the playtest.
 
@@ -88,11 +94,11 @@ Off puts every value back to Fetid Corpses' own. The originals are read from the
 
 ### 7.2 Immunity speed (slider, 50% to 200%, in steps of 10%, 100% by default)
 
-It multiplies the immunity gain in section 6 (35% a day at 100%). It applies to colonists who are already infected. The page says that from about 150% even an untended colonist may survive, and that at 50% average tending only just saves one (both by calculation).
+It multiplies the immunity gain in section 6 (35% a day at 100%). It applies to colonists who are already infected. The page says that from about 140% even an untended colonist can survive with luck, and that at 50% average tending isn't enough (both by calculation).
 
 ## 8. Other authors' work
 
-Nothing is copied from either mod. This one changes Fetid Corpses' infection while the game loads, and its swarm raid numbers while the game runs. Two of the infection numbers (45% and 85%) and the raid numbers with the option on are the same as on Necro Infection Balance Patch's page; the text is our own.
+Nothing is copied from either mod. This one changes Fetid Corpses' infection while the game loads, and its swarm raid numbers while the game runs. One of the infection numbers (tending, 85%) and the raid numbers with the option on are the same as on Necro Infection Balance Patch's page; the text is our own.
 
 ## 9. Risks
 
