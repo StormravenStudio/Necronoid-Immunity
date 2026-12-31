@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Each xpath matches every def of this name, so Fetid Corpses' infection and Necro Infection
+	     Balance Patch's copy of it are both changed. Every number we depend on is set here, so the
+	     result is the same with or without that mod. -->
+
+	<!-- Every stage sets immunity gain speed to zero, so no immunity is ever built. -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/stages/li/statFactors</xpath>
+	</Operation>
+
+	<!-- Slower growth, to give the body time to build immunity. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/comps/li/severityPerDayNotImmune</xpath>
+		<value><severityPerDayNotImmune>0.45</severityPerDayNotImmune></value>
+	</Operation>
+
+	<!-- Stronger tending, so reasonable care holds the infection back until immunity is complete. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/comps/li/severityPerDayTended</xpath>
+		<value><severityPerDayTended>-0.85</severityPerDayTended></value>
+	</Operation>
+
+	<!-- Immunity gain per day, before the patient's own immunity speed and luck. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/comps/li/immunityPerDaySick</xpath>
+		<value><immunityPerDaySick>0.35</immunityPerDaySick></value>
+	</Operation>
+
+	<!-- The health tab shows severity as a share of this, and the parasites hatch at 0.87. With 1 the
+	     player sees the real figure, the same with or without the other mod. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/lethalSeverity</xpath>
+		<value><lethalSeverity>1</lethalSeverity></value>
+	</Operation>
+
+	<!-- The original text says only a vaccine can cure it, which is no longer true. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/description</xpath>
+		<value><description>A deadly infection carried by the fetid dead. Parasites grow inside the patient, and if it gets too far they hatch and kill. The body builds immunity only slowly, so tending is needed to hold the infection back until it does. A vaccine cures it outright.</description></value>
+	</Operation>
+</Patch>

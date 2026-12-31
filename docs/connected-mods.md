@@ -6,8 +6,8 @@ Every other mod this one touches: needs, supports, adds content for, or was chec
 
 | Mod | Workshop | Needed? | What we rely on | Official? | Version checked | What was tested |
 |---|---|---|---|---|---|---|
-| The Army Of Fetid Corpses (Continued) (`zal.taofc`) | https://steamcommunity.com/sharedfiles/filedetails/?id=3597124120 | Required | HediffDef `Necronoid_InfectionOne`: its description, the `statFactors` in its stages, and `severityPerDayNotImmune`, `severityPerDayTended` and `immunityPerDaySick` in its comps | No | 1.0.7, download of 2026-12-29 | Not tested yet with the finished mod |
-| Necro Infection Balance Patch (`lavarius.necroinf.balance`) | https://steamcommunity.com/sharedfiles/filedetails/?id=3677497017 | Optional | Nothing. It replaces the same HediffDef with its own copy, and we change that copy too, so we load after it | No | Download of 2026-12-30, lists only 1.6 | Not tested yet with the finished mod |
+| The Army Of Fetid Corpses (Continued) (`zal.taofc`) | https://steamcommunity.com/sharedfiles/filedetails/?id=3597124120 | Required | HediffDef `Necronoid_InfectionOne`: its description, `lethalSeverity`, the `statFactors` in its stages, and `severityPerDayNotImmune`, `severityPerDayTended` and `immunityPerDaySick` in its comps | No | 1.0.7, download of 2026-12-29 | Loads cleanly. Immunity builds in bed, tended or not, and up and about; tended patients recover, an untended one dies; the vaccine still cures at once |
+| Necro Infection Balance Patch (`lavarius.necroinf.balance`) | https://steamcommunity.com/sharedfiles/filedetails/?id=3677497017 | Optional | Nothing. It replaces the same HediffDef with its own copy, and we change that copy too, so we load after it | No | Download of 2026-12-30, lists only 1.6 | The same tests with it on, with the same results |
 
 - **What we rely on:** the exact things that would break us if they changed: Def names, public classes and methods, a setting, a texture path.
 - **Official?** "Yes" when the author offers it for other mods (a public API, a documented Def), "No" when we found it by reading their mod and it could change without notice.
