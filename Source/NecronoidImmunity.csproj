@@ -1,25 +1,40 @@
-<Project>
+<Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- This mod is XML only: there is no code and no DLL. The project exists so that
-       "dotnet build" here copies the mod into the game's Mods folder, as in our other mods.
-       The SDK is imported by hand so that Build can be replaced after it: nothing is
-       compiled, while restore still works. -->
-  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-
+  <!-- RimWorld 1.7 only (net10.0, .NET 10 CLR). The DLL goes straight into the
+       mod's Assemblies/ folder: no LoadFolders.xml, no version folders. No Harmony. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>NecronoidImmunity</RootNamespace>
+    <AssemblyName>NecronoidImmunity</AssemblyName>
+
+    <OutputPath>..\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- Avoids stray .pdb files that can trip up RimWorld's assembly loader -->
+    <DebugType>none</DebugType>
+    <!-- .NET Core builds emit a .deps.json; RimWorld doesn't need it -->
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
-  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <!-- The game's own DLLs, compile-time only. -->
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4984-unstable" ExcludeAssets="runtime" />
+  </ItemGroup>
 
   <PropertyGroup>
     <RimWorldModsPath Condition="'$(RimWorldModsPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods</RimWorldModsPath>
     <ModPublishDir>$(RimWorldModsPath)\NecronoidImmunity</ModPublishDir>
   </PropertyGroup>
 
-  <Target Name="Build">
+  <!-- Copies the mod into the game's Mods folder after every build. -->
+  <Target Name="PublishToModsFolder" AfterTargets="Build">
     <ItemGroup>
       <AboutFiles Include="$(ProjectDir)..\About\**\*.*" />
+      <AssemblyFiles Include="$(ProjectDir)..\Assemblies\**\*.*" />
       <DefsFiles Include="$(ProjectDir)..\Defs\**\*.*" />
       <TextureFiles Include="$(ProjectDir)..\Textures\**\*.*" />
       <PatchesFiles Include="$(ProjectDir)..\Patches\**\*.*" />
@@ -27,6 +42,7 @@
       <PickleFiles Include="$(ProjectDir)..\Pickle\**\*.*" Exclude="$(ProjectDir)..\Pickle\Steps\**\*.*" />
     </ItemGroup>
     <Copy SourceFiles="@(AboutFiles)" DestinationFolder="$(ModPublishDir)\About\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(AssemblyFiles)" DestinationFolder="$(ModPublishDir)\Assemblies\%(RecursiveDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(DefsFiles)" DestinationFolder="$(ModPublishDir)\Defs\%(RecursiveDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(TextureFiles)" DestinationFolder="$(ModPublishDir)\Textures\%(RecursiveDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(PatchesFiles)" DestinationFolder="$(ModPublishDir)\Patches\%(RecursiveDir)" SkipUnchangedFiles="true" />

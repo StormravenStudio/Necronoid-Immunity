@@ -9,13 +9,17 @@
 		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/stages/li/statFactors</xpath>
 	</Operation>
 
-	<!-- Slower growth, to give the body time to build immunity. -->
+	<!-- Growth is slower than Fetid Corpses' 0.84, to give the body time to build immunity, but fast
+	     enough that tending with herbal medicine (at most 70% quality) can't shrink the infection by
+	     itself: it only buys time for immunity. -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/comps/li/severityPerDayNotImmune</xpath>
-		<value><severityPerDayNotImmune>0.45</severityPerDayNotImmune></value>
+		<value><severityPerDayNotImmune>0.60</severityPerDayNotImmune></value>
 	</Operation>
 
-	<!-- Stronger tending, so reasonable care holds the infection back until immunity is complete. -->
+	<!-- Stronger tending than Fetid Corpses' 0.53, so repeated care slows the infection enough for
+	     immunity to finish first. It outpaces the growth only above about 71% quality, which is more
+	     than herbal medicine can give. -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"]/comps/li/severityPerDayTended</xpath>
 		<value><severityPerDayTended>-0.85</severityPerDayTended></value>

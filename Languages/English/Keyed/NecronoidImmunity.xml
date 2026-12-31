@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<NI_Title>Necronoid Immunity</NI_Title>
+	<NI_RarerRaids>Rarer swarm raids</NI_RarerRaids>
+	<NI_RarerRaidsExplanation>The five Fetid Corpses swarm raids come less often, and none of them soon after another. Turn this off to get the original raids back.</NI_RarerRaidsExplanation>
+	<NI_ImmunitySpeed>Immunity speed: {0}%</NI_ImmunitySpeed>
+	<NI_ImmunitySpeedExplanation>How fast an infected colonist builds immunity to the Necronoid infection, including those already infected. From about 140% even an untended colonist can survive with luck. At 50%, average tending isn't enough to save one.</NI_ImmunitySpeedExplanation>
+</LanguageData>

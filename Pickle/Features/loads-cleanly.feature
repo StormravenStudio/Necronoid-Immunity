@@ -8,5 +8,12 @@ Feature: Necronoid Immunity loads cleanly
   Scenario: the infection this mod patches exists
     Then def "Necronoid_InfectionOne" exists
 
+  Scenario: the five swarm raids this mod changes exist
+    Then def "Necronoid_Horde" exists
+    And def "Necronoid_CenterDropRaid" exists
+    And def "HowlingSpiders_SilentRaid" exists
+    And def "Wendigo_SilentRaid" exists
+    And def "Chupacabras_SilentRaid" exists
+
   Scenario: the game starts without errors
     Then no errors were logged while the game started
