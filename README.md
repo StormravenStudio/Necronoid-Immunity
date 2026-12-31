@@ -6,13 +6,22 @@ In that mod an infected colonist never builds any immunity, so only the vaccine 
 
 It's still dangerous. A patient nobody tends almost always dies, and poor tending can lose an unlucky one. The vaccine works as before.
 
+It also makes that mod's five swarm raids come less often.
+
+## Options
+
+Under Options, Mod settings, Necronoid Immunity. A change applies at once, without restarting.
+
+- **Rarer swarm raids** (on by default). The five swarm raids of Fetid Corpses (necronoid horde, necronoid drop, howling spiders, wendigos and chupacabras) come less often, and none of them soon after another. Normal raids don't hold them back. Turn it off to get the original raids back.
+- **Immunity speed** (50% to 200%, 100% by default). How fast an infected colonist builds immunity, including those already infected. From about 150% even an untended colonist may survive. At 50%, average tending only just saves one.
+
 In development. The full product requirements are in [docs/PRD.md](docs/PRD.md).
 
 ## Requirements
 
 - RimWorld 1.7
 - [The Army Of Fetid Corpses (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3597124120), loaded before this mod
-- No DLC needed, and no Harmony: the mod has no code.
+- No DLC and no Harmony needed
 
 Necro Infection Balance Patch isn't needed. If you use it, load this mod after it.
 

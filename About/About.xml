@@ -13,6 +13,10 @@ In that mod an infected colonist never builds any immunity, so only the vaccine 
 
 It's still dangerous. A patient nobody tends almost always dies, and poor tending can lose an unlucky one. The vaccine works as before.
 
+It also makes that mod's five swarm raids come less often, and none of them soon after another.
+
+Options, under Mod settings: turn the rarer swarm raids off to get the original raids back, and set how fast colonists build immunity, from 50% to 200%. Changes apply at once.
+
 Requires The Army Of Fetid Corpses (Continued). No DLC needed.</description>
   <modDependencies>
     <li>
