@@ -5,12 +5,12 @@ namespace NecronoidImmunity
     /// <summary>The immunity speed slider (PRD 7.2), as plain values.</summary>
     public static class ImmunitySpeed
     {
-        public const int MinPercent = 50;
+        public const int MinPercent = 20;
         public const int MaxPercent = 200;
         public const int StepPercent = 10;
-        public const int DefaultPercent = 100;
+        public const int DefaultPercent = 50;
 
-        /// <summary>A slider position as a setting: within 50-200%, on the nearest step of 10.</summary>
+        /// <summary>A slider position as a setting: within 20-200%, on the nearest step of 10.</summary>
         public static int ClampPercent(float percent)
         {
             float clamped = Math.Max(MinPercent, Math.Min(MaxPercent, percent));
