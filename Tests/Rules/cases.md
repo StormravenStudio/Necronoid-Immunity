@@ -30,6 +30,19 @@ Spec: `docs/PRD.md`, sections 6 and 7. Immunity gain is per day, before the pati
 | R16 | Steps of 10: up to the highest | Slider 196% | 200%, gain 0.70 | 7.2 |
 | R31 | 100% is the full gain | Slider 100% | 0.35 | 6, 7.2 |
 
+## The contagious option
+
+Whether the description for Contagion is added while the game loads: only with the option on and Contagion (`CheaterEater.Contagion`) active. "Added" is the pure decision; the game run shows it is used.
+
+| ID | Rule | Given | Expected | Spec |
+|---|---|---|---|---|
+| R32 | Off by default | A new settings instance | Contagious off | 7.3 |
+| R33 | Reset turns it off | Contagious on, then reset to defaults | Contagious off | 7.3 |
+| R34 | On with Contagion | Option on, Contagion active | Added | 7.3 |
+| R35 | On without Contagion | Option on, Contagion not active | Not added | 7.3 |
+| R36 | Off with Contagion | Option off, Contagion active | Not added | 7.3 |
+| R37 | Off without Contagion | Option off, Contagion not active | Not added | 7.3 |
+
 ## Swarm raids, switch on
 
 | ID | Rule | Given | Expected | Spec |
