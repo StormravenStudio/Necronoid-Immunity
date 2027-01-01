@@ -38,7 +38,7 @@ The goal is an infection that can be survived without the vaccine. Fetid Corpses
 | Soft dependency | Loads after Necro Infection Balance Patch, `lavarius.necroinf.balance`, when it's present |
 | Optional | Contagion, `CheaterEater.Contagion`, only for the contagious option (section 7.3) |
 | Harmony | Not needed |
-| Code | The options page and applying its two settings to the Defs. The infection changes stay XML |
+| Code | The options page, applying the raid and immunity settings to the Defs, and the patch operation for the contagious option. The infection changes stay XML |
 | DLC | None required |
 
 ## 6. The numbers
@@ -108,7 +108,7 @@ At release, the mod page should explain how deadly the normal setting is, what h
 
 ### 7.3 Contagious (on/off, off by default, needs the Contagion mod)
 
-Added 2027-01-01 (change request C3, approved by the owner). **Not built yet.** The numbers marked (Q7) are our suggestion and wait for the customer's answer.
+Added 2027-01-01 (change request C3, approved by the owner). **Built and tested on 2027-01-01 with the suggested numbers.** The numbers marked (Q7) are our suggestion and wait for the customer's answer.
 
 With it on, someone with the infection can pass it to people and animals nearby. The spreading is done by the Contagion mod (`CheaterEater.Contagion`): we only describe the infection to it, the way that mod lets other mods do. Without Contagion the option is greyed out and says what it needs.
 
