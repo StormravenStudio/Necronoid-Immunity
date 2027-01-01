@@ -1,6 +1,6 @@
 # Necronoid Immunity: Product Requirements Document
 
-**Status:** Approved by the owner on 2026-12-30, from the findings of an investigation. A playtest comes before any release. The two options in section 7 were added on 2026-12-31 (change requests C1 and C2, approved by the owner); they are built and going through testing before the next test version.
+**Status:** Approved by the owner on 2026-12-30, from the findings of an investigation. A playtest comes before any release. The two options in section 7 were added on 2026-12-31 (change requests C1 and C2, approved by the owner); they are built and going through testing before the next test version. On 2027-01-01, after a playtest, the immunity speed slider was widened to 20% to 200% and its default lowered from 100% to 50%.
 
 ## 1. Summary
 
@@ -13,7 +13,7 @@ The goal is an infection that can be survived without the vaccine. Fetid Corpses
 ## 3. Goals
 
 - An infected colonist builds immunity, in bed or up and about.
-- An average doctor (Medical skill 5) with herbal medicine can bring a colonist through without the vaccine, if they keep tending for 2 to 3 days. One tend only buys time, even when the infection is caught early.
+- A colonist can be brought through without the vaccine, but only by good tending kept up for 4 days or more. At the default, an average doctor (Medical skill 5) with herbal medicine (42% tends) loses the patient; tends averaging around 50% or better are just enough. One tend only buys time, even when the infection is caught early.
 - The infection stays dangerous: a patient nobody tends dies. (By calculation, at the default settings even a super-immune colonist in a hospital bed does.)
 - What speeds up immunity, such as a good bed or a moral guide's Preach Health, improves the odds but doesn't replace a doctor.
 - It works the same with or without Necro Infection Balance Patch.
@@ -48,23 +48,26 @@ The health tab shows severity as a share of the infection's "lethal severity". F
 
 | | Fetid Corpses | This mod |
 |---|---|---|
-| Immunity gain while sick | switched off | on, 35% a day before the patient's own speed and luck |
+| Immunity gain while sick | switched off | on, 17.5% a day at the default setting (35% at 100%, section 7.2), before the patient's own speed and luck |
 | Infection grows, per day | 84% | 60% |
 | Tending takes off, per day, at 100% quality | 53% | 85% |
 | Lethal severity (what 100% on the health tab means) | 1.5 | 1 |
 
-Growth was 45% in the first test version. That was too easy: any tend above 53% quality shrank the infection, so one tend cured a case caught early. At 60%, tending alone has to average above 71%, and herbal medicine can't go over 70%. Better medicine with a good doctor still can.
+Growth was 45% in the first test version. That was too easy: any tend above 53% quality shrank the infection, so one tend cured a case caught early (with immunity at the 100% setting, then the default). At 60%, tending alone has to average above 71%, and herbal medicine can't go over 70%. Better medicine with a good doctor still can.
+
+At the default setting immunity is half as fast as at 100%, so tending has to be better: the patient has to be held for 4 days or more.
 
 "Average tending" is 42%: Medical skill 5 gives 70%, times herbal medicine's 60%. Each real tend lands up to 25 points above or below, and lasts 15 hours.
 
-What it did in the game on 2026-12-31, with the patient in a hospital bed and every tend held at the same quality, with and without Necro Infection Balance Patch. "Luck" is the game's own 0.8 to 1.2 on each patient's immunity:
+What to expect at the default setting (50%), with the patient in a hospital bed and every tend held at the same quality. "Luck" is the game's own 0.8 to 1.2 on each patient's immunity. These are calculated with our checked formulas, not yet confirmed by the in-game tests:
 
 | Patient | Infection at the start | Luck | Result |
 |---|---|---|---|
-| Never tended | 1% | best | dies after about 34 hours |
-| One 56% tend, then nothing | 1% | average | dies after about 46 hours |
-| Kept tended at 42% | 1% | average | cured after about 69 hours |
-| Kept tended at 42% | 1% | worst | cured after about 87 hours |
+| Never tended | 1% | any | dies after about 35 hours |
+| One 56% tend, then nothing | 1% | average | dies after about 47 hours |
+| Kept tended at 42% | 1% | average | dies after about 85 hours |
+| Kept tended at 56% | 1% | average | cured after about 125 hours |
+| Kept tended at 62% | 1% | worst | cured after about 150 hours |
 | Kept tended at 42% | 40% (caught late) | average | dies after about 46 hours |
 | Kept tended at only 20% | 1% | average | dies after about 48 hours |
 
@@ -92,9 +95,15 @@ The other mod's page also says these raids won't come during a normal raid's coo
 
 Off puts every value back to Fetid Corpses' own. The originals are read from the game when it starts, not written into our code.
 
-### 7.2 Immunity speed (slider, 50% to 200%, in steps of 10%, 100% by default)
+### 7.2 Immunity speed (slider, 20% to 200%, in steps of 10%, 50% by default)
 
-It multiplies the immunity gain in section 6 (35% a day at 100%). It applies to colonists who are already infected. The page says that from about 140% even an untended colonist can survive with luck, and that at 50% average tending isn't enough (both by calculation).
+It multiplies the immunity gain in section 6 (35% a day at 100%, so 17.5% at the default). It applies to colonists who are already infected. The page says (all by calculation):
+
+- 50% is the normal setting: only good tending saves a colonist, and an average doctor with herbal medicine is often not enough. Preach Health and Immunity Tea help.
+- From about 140% even an untended colonist can survive with luck.
+- At 20% it takes a very good doctor, better medicine or the vaccine.
+
+At release, the mod page should explain how deadly the normal setting is, what helps (good tending, Preach Health, Immunity Tea) and what the slider does down to 20%.
 
 ## 8. Other authors' work
 

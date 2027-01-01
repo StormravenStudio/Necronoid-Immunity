@@ -14,14 +14,14 @@ namespace RuleTests
         {
             var settings = new NecronoidImmunitySettings();
             Check.True(settings.rarerSwarmRaids, "rarer swarm raids should be on");
-            Check.Equal(100, settings.immunitySpeedPercent, "immunity speed");
+            Check.Equal(50, settings.immunitySpeedPercent, "immunity speed");
         }
 
         [Case("R2")]
-        static void GainAtDefault() => Speed(100, 100, 0.35);
+        static void GainAtDefault() => Speed(50, 50, 0.175);
 
         [Case("R3")]
-        static void LowestSetting() => Speed(50, 50, 0.175);
+        static void LowestSetting() => Speed(20, 20, 0.07);
 
         [Case("R4")]
         static void HighestSetting() => Speed(200, 200, 0.70);
@@ -30,16 +30,16 @@ namespace RuleTests
         static void SettingInBetween() => Speed(150, 150, 0.525);
 
         [Case("R6")]
-        static void OneStepAboveDefault() => Speed(110, 110, 0.385);
+        static void OneStepAboveFull() => Speed(110, 110, 0.385);
 
         [Case("R7")]
-        static void JustUnderLowest() => Speed(49, 50, 0.175);
+        static void JustUnderLowest() => Speed(19, 20, 0.07);
 
         [Case("R8")]
-        static void Zero() => Speed(0, 50, 0.175);
+        static void Zero() => Speed(0, 20, 0.07);
 
         [Case("R9")]
-        static void Negative() => Speed(-100, 50, 0.175);
+        static void Negative() => Speed(-100, 20, 0.07);
 
         [Case("R10")]
         static void JustOverHighest() => Speed(201, 200, 0.70);
@@ -54,13 +54,16 @@ namespace RuleTests
         static void StepUp() => Speed(56, 60, 0.21);
 
         [Case("R14")]
-        static void StepJustAboveDefault() => Speed(104, 100, 0.35);
+        static void StepJustAboveFull() => Speed(104, 100, 0.35);
 
         [Case("R15")]
-        static void StepUpPastDefault() => Speed(106, 110, 0.385);
+        static void StepUpPastFull() => Speed(106, 110, 0.385);
 
         [Case("R16")]
         static void StepUpToHighest() => Speed(196, 200, 0.70);
+
+        [Case("R31")]
+        static void FullGain() => Speed(100, 100, 0.35);
 
         // Swarm raids, switch on
 

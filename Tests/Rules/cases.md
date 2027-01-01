@@ -12,22 +12,23 @@ Spec: `docs/PRD.md`, sections 6 and 7. Immunity gain is per day, before the pati
 
 | ID | Rule | Given | Expected | Spec |
 |---|---|---|---|---|
-| R1 | Defaults | A new settings instance | Rarer swarm raids on; immunity speed 100% | 7.1, 7.2 |
-| R2 | Gain at the default | Slider 100% | 0.35 | 6, 7.2 |
-| R3 | Lowest setting | Slider 50% | 0.175 | 7.2 |
+| R1 | Defaults | A new settings instance | Rarer swarm raids on; immunity speed 50% | 7.1, 7.2 |
+| R2 | Gain at the default | Slider 50% | 0.175 | 6, 7.2 |
+| R3 | Lowest setting | Slider 20% | 0.07 | 7.2 |
 | R4 | Highest setting | Slider 200% | 0.70 | 7.2 |
 | R5 | A setting in between | Slider 150% | 0.525 | 7.2 |
-| R6 | One step above the default | Slider 110% | 0.385 | 7.2 |
-| R7 | Just under the lowest is clamped | Slider 49% | 50%, gain 0.175 | 7.2 |
-| R8 | Zero is clamped | Slider 0% | 50%, gain 0.175 | 7.2 |
-| R9 | A negative value is clamped | Slider -100% | 50%, gain 0.175 | 7.2 |
+| R6 | One step above 100% | Slider 110% | 0.385 | 7.2 |
+| R7 | Just under the lowest is clamped | Slider 19% | 20%, gain 0.07 | 7.2 |
+| R8 | Zero is clamped | Slider 0% | 20%, gain 0.07 | 7.2 |
+| R9 | A negative value is clamped | Slider -100% | 20%, gain 0.07 | 7.2 |
 | R10 | Just over the highest is clamped | Slider 201% | 200%, gain 0.70 | 7.2 |
 | R11 | Far over the highest is clamped | Slider 1000% | 200%, gain 0.70 | 7.2 |
 | R12 | Steps of 10: down to the nearest | Slider 54% | 50%, gain 0.175 | 7.2 |
 | R13 | Steps of 10: up to the nearest | Slider 56% | 60%, gain 0.21 | 7.2 |
-| R14 | Steps of 10: just above the default | Slider 104% | 100%, gain 0.35 | 7.2 |
-| R15 | Steps of 10: up past the default | Slider 106% | 110%, gain 0.385 | 7.2 |
+| R14 | Steps of 10: just above 100% | Slider 104% | 100%, gain 0.35 | 7.2 |
+| R15 | Steps of 10: up past 100% | Slider 106% | 110%, gain 0.385 | 7.2 |
 | R16 | Steps of 10: up to the highest | Slider 196% | 200%, gain 0.70 | 7.2 |
+| R31 | 100% is the full gain | Slider 100% | 0.35 | 6, 7.2 |
 
 ## Swarm raids, switch on
 
