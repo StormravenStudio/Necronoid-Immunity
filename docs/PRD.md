@@ -1,4 +1,6 @@
-# Necronoid Immunity: Product Requirements Document
+# Army of Fetid Corpses: Tweaks: Product Requirements Document
+
+The mod was formerly Necronoid Immunity.
 
 **Status:** Approved by the owner on 2026-12-30, from the findings of an investigation. A playtest comes before any release. The two options in section 7 were added on 2026-12-31 (change requests C1 and C2, approved by the owner); they are built and going through testing before the next test version. On 2027-01-01, after a playtest, the immunity speed slider was widened to 20% to 200% and its default lowered from 100% to 50%.
 
@@ -76,7 +78,7 @@ The final numbers depend on the playtest.
 
 ## 7. Options
 
-Under Options, Mod settings, Necronoid Immunity. A change applies at once, without restarting, except for the contagious option (7.3).
+Under Options, Mod settings, Army of Fetid Corpses: Tweaks. A change applies at once, without restarting, except for the contagious option (7.3).
 
 ### 7.1 Rarer swarm raids (on/off, on by default)
 

@@ -1,4 +1,4 @@
-# Connected mods: Necronoid Immunity
+# Connected mods: Army of Fetid Corpses: Tweaks
 
 Every other mod this one touches: needs, supports, adds content for, or was checked against. One place to look when one of them updates or a player reports a clash. Public file: never say whose game a mod came from, and never copy another author's code here.
 

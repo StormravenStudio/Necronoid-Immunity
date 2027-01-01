@@ -104,7 +104,7 @@ namespace NecronoidImmunity
         {
             if (Warned.Add(missing))
             {
-                Log.Warning($"[Necronoid Immunity] {missing} was not found, {consequence}.");
+                Log.Warning($"[Army of Fetid Corpses: Tweaks] {missing} was not found, {consequence}.");
             }
         }
     }
