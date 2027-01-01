@@ -15,9 +15,11 @@ It's still dangerous. One tend only buys time: at the normal setting a colonist 
 
 It also makes that mod's five swarm raids come less often, and none of them soon after another.
 
-Options, under Mod settings: turn the rarer swarm raids off to get the original raids back, and set how fast colonists build immunity, from 20% to 200% (50% is the normal setting). Changes apply at once.
+Options, under Mod settings: turn the rarer swarm raids off to get the original raids back, and set how fast colonists build immunity, from 20% to 200% (50% is the normal setting). These two apply at once.
 
-Requires The Army Of Fetid Corpses (Continued). No DLC needed.</description>
+With the Contagion mod, you can also make the infection contagious: someone who has it can pass it to people and animals nearby. This option is off by default and a change needs a game restart. Contagion limits outbreaks in small colonies, so it does little with 5 colonists or fewer.
+
+Requires The Army Of Fetid Corpses (Continued). Contagion is optional. No DLC needed.</description>
   <modDependencies>
     <li>
       <packageId>zal.taofc</packageId>
@@ -28,5 +30,6 @@ Requires The Army Of Fetid Corpses (Continued). No DLC needed.</description>
   <loadAfter>
     <li>zal.taofc</li>
     <li>lavarius.necroinf.balance</li>
+    <li>CheaterEater.Contagion</li>
   </loadAfter>
 </ModMetaData>

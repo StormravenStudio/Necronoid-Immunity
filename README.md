@@ -10,10 +10,11 @@ It also makes that mod's five swarm raids come less often.
 
 ## Options
 
-Under Options, Mod settings, Necronoid Immunity. A change applies at once, without restarting.
+Under Options, Mod settings, Necronoid Immunity. A change applies at once, without restarting, except for the contagious option.
 
 - **Rarer swarm raids** (on by default). The five swarm raids of Fetid Corpses (necronoid horde, necronoid drop, howling spiders, wendigos and chupacabras) come less often, and none of them soon after another. Normal raids don't hold them back. Turn it off to get the original raids back.
 - **Immunity speed** (20% to 200%, 50% by default). How fast an infected colonist builds immunity, including those already infected. At 50%, only good tending saves a colonist. From about 140% even an untended colonist can survive with luck. At 20% it takes a very good doctor, better medicine or the vaccine.
+- **Contagious** (off by default, needs the Contagion mod). Someone with the infection can pass it to people and animals nearby. A change needs a game restart. Contagion limits outbreaks by colony size, so at its normal setting this does little with 5 colonists or fewer. Without Contagion the option is greyed out.
 
 In development. The full product requirements are in [docs/PRD.md](docs/PRD.md).
 
@@ -22,6 +23,7 @@ In development. The full product requirements are in [docs/PRD.md](docs/PRD.md).
 - RimWorld 1.7
 - [The Army Of Fetid Corpses (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3597124120), loaded before this mod
 - No DLC and no Harmony needed
+- Optional: [Contagion](https://steamcommunity.com/sharedfiles/filedetails/?id=3739856426), for the contagious option
 
 Necro Infection Balance Patch isn't needed. If you use it, load this mod after it.
 

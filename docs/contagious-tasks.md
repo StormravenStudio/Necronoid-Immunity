@@ -4,10 +4,10 @@ The design and what was checked in the game are in [PRD.md](PRD.md), section 7.3
 
 ## Phase 1: the option
 
-- [ ] T1 Setting `contagious`, off by default, saved with the others and covered by `ResetToDefaults`.
-- [ ] T2 A patch operation of our own in the DLL that applies the operation inside it only when the setting is on and `CheaterEater.Contagion` is active, and otherwise counts as successful without changing anything. The game makes the mod's settings before it applies patches, so the setting can be read there; confirm it in the game.
-- [ ] T3 `Patches/Contagious.xml`: the description for Contagion inside T2's operation, with the suggested numbers of PRD 7.3. Skip it if the infection already has one, in case Contagion adds its own. No seeders.
-- [ ] T4 Options page: a checkbox with a short explanation. Greyed out, with "needs the Contagion mod", when Contagion isn't active. A line saying a restart is needed while the setting differs from what the game started with. All text in Keyed.
+- [x] T1 Setting `contagious`, off by default, saved with the others and covered by `ResetToDefaults`.
+- [x] T2 A patch operation of our own in the DLL that applies the operation inside it only when the setting is on and `CheaterEater.Contagion` is active, and otherwise counts as successful without changing anything. The game makes the mod's settings before it applies patches, so the setting can be read there; confirm it in the game.
+- [x] T3 `Patches/Contagious.xml`: the description for Contagion inside T2's operation, with the suggested numbers of PRD 7.3. Skip it if the infection already has one, in case Contagion adds its own. No seeders.
+- [x] T4 Options page: a checkbox with a short explanation. Greyed out, with "needs the Contagion mod", when Contagion isn't active. A line saying a restart is needed while the setting differs from what the game started with. All text in Keyed.
 - [ ] T5 `About.xml` (load after Contagion, description), `README.md`, `CHANGELOG.md`, `CLAUDE.md` and `docs/connected-mods.md`.
 
 ## Phase 2: tests
