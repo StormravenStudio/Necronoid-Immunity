@@ -59,7 +59,7 @@ At the default setting immunity is half as fast as at 100%, so tending has to be
 
 "Average tending" is 42%: Medical skill 5 gives 70%, times herbal medicine's 60%. Each real tend lands up to 25 points above or below, and lasts 15 hours.
 
-What to expect at the default setting (50%), with the patient in a hospital bed and every tend held at the same quality. "Luck" is the game's own 0.8 to 1.2 on each patient's immunity. These are calculated with our checked formulas, not yet confirmed by the in-game tests:
+What to expect at the default setting (50%), with the patient in a hospital bed and every tend held at the same quality. "Luck" is the game's own 0.8 to 1.2 on each patient's immunity. The times are calculated with our checked formulas. The outcomes in the rows with a hospital bed, best, average or worst luck, were checked in the game on 2027-01-01, with and without Necro Infection Balance Patch:
 
 | Patient | Infection at the start | Luck | Result |
 |---|---|---|---|
