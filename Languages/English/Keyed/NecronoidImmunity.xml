@@ -5,4 +5,8 @@
 	<NI_RarerRaidsExplanation>The five Fetid Corpses swarm raids come less often, and none of them soon after another. Turn this off to get the original raids back.</NI_RarerRaidsExplanation>
 	<NI_ImmunitySpeed>Immunity speed: {0}%</NI_ImmunitySpeed>
 	<NI_ImmunitySpeedExplanation>How fast an infected colonist builds immunity to the Necronoid infection, including those already infected. 50% is the normal setting: only good tending saves a colonist, and an average doctor with herbal medicine is often not enough (Preach Health and Immunity Tea help). From about 140% even an untended colonist can survive with luck. At 20% it takes a very good doctor, better medicine or the vaccine.</NI_ImmunitySpeedExplanation>
+	<NI_Contagious>Contagious</NI_Contagious>
+	<NI_ContagiousExplanation>Someone with the Necronoid infection can pass it to people and animals nearby. The Contagion mod does the spreading, and limits outbreaks in small colonies, so this does little with 5 colonists or fewer. A change takes effect after restarting the game.</NI_ContagiousExplanation>
+	<NI_ContagiousNeedsContagion>This needs the Contagion mod.</NI_ContagiousNeedsContagion>
+	<NI_ContagiousRestart>Restart the game to apply this change.</NI_ContagiousRestart>
 </LanguageData>

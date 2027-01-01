@@ -1,7 +1,7 @@
 @looks @no-fixture
 Feature: how Necronoid Immunity's options page looks
   Options, Mod settings, Necronoid Immunity (PRD section 7). One picture for each state the page
-  can be in. The page should show both settings with a short explanation of each, all readable
+  can be in. The page should show all three settings with a short explanation of each, all readable
   and nothing cut off. These run at the main menu, where no game ticks pass: the open, click and
   drag steps wait until the page has been drawn again.
 

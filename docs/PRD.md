@@ -36,8 +36,9 @@ The goal is an infection that can be survived without the vaccine. Fetid Corpses
 | RimWorld version | 1.7 only (studio policy) |
 | Hard dependency | The Army Of Fetid Corpses (Continued), `zal.taofc` |
 | Soft dependency | Loads after Necro Infection Balance Patch, `lavarius.necroinf.balance`, when it's present |
+| Optional | Contagion, `CheaterEater.Contagion`, only for the contagious option (section 7.3) |
 | Harmony | Not needed |
-| Code | The options page and applying its two settings to the Defs. The infection changes stay XML |
+| Code | The options page, applying the raid and immunity settings to the Defs, and the patch operation for the contagious option. The infection changes stay XML |
 | DLC | None required |
 
 ## 6. The numbers
@@ -75,7 +76,7 @@ The final numbers depend on the playtest.
 
 ## 7. Options
 
-Under Options, Mod settings, Necronoid Immunity. A change applies at once, without restarting.
+Under Options, Mod settings, Necronoid Immunity. A change applies at once, without restarting, except for the contagious option (7.3).
 
 ### 7.1 Rarer swarm raids (on/off, on by default)
 
@@ -104,6 +105,39 @@ It multiplies the immunity gain in section 6 (35% a day at 100%, so 17.5% at the
 - At 20% it takes a very good doctor, better medicine or the vaccine.
 
 At release, the mod page should explain how deadly the normal setting is, what helps (good tending, Preach Health, Immunity Tea) and what the slider does down to 20%.
+
+### 7.3 Contagious (on/off, off by default, needs the Contagion mod)
+
+Added 2027-01-01 (change request C3, approved by the owner). **Built and tested on 2027-01-01 with the suggested numbers.** The numbers marked (Q7) are our suggestion and wait for the customer's answer.
+
+With it on, someone with the infection can pass it to people and animals nearby. The spreading is done by the Contagion mod (`CheaterEater.Contagion`): we only describe the infection to it, the way that mod lets other mods do. Without Contagion the option is greyed out and says what it needs.
+
+**Changing it needs a game restart**, and the options page says so. The description is added while the game loads, and only when the option is on and Contagion is there. Off means nothing is added, so the infection behaves as if the option didn't exist.
+
+| | Suggested | Contagion's flu |
+|---|---|---|
+| Chance per check (120 a day) right next to someone ill, before distance (Q7) | 0.4%, up to 4 cells away | 2%, up to 10 cells, and through the room's air |
+| Chance per conversation (Q7) | 2% | 10% |
+| Time before the infection shows | 1 day | 1 day |
+| Safe from catching it again after recovering (Q7) | 15 days | 30 days |
+| Between people and animals | half the chance | no |
+| Starts by itself | never | yes |
+
+By calculation, before dirt, gear and Contagion's own limits, staying all day near someone well into the illness gives about a 26% chance a day at 1 cell, 18% at 2, 12% at 3 and 8% at 4. Someone just infected is less catching, and someone who doesn't show it yet hardly at all.
+
+Checked in the game on 2027-01-01 with Contagion 1.04, using a trial version of the description:
+
+- **It spreads.** One ill person among eight healthy ones in a closed room: two caught it within five hours, then it stopped at Contagion's limit. (Measured with slightly higher chances, 0.6% and 3%.)
+- **A new case starts at almost nothing** (severity 0.001), a day after it was caught.
+- **Masks count by their own stats, so masks from other mods should too.** The wearer's chance drops to 70% with a cloth mask and 40% with a gas mask; an ill person wearing one passes on 75% and 50%. A sealed helmet stops it completely either way.
+- **Gloves and body armour make no difference.** Contagion counts those for touching corpses, filth and food, not for being close to someone.
+- **Recovering gives the 15 days of protection, but only against catching it from others.** A fetid monster's hit still infects.
+- **The vaccine still cures at once**, but gives no protection afterwards: the person can catch it again.
+- **It isn't among the diseases Contagion brings in with visitors**, and we give Contagion no way to start it.
+- **Fetid monsters can't catch it from people.** One that already has the infection could pass it on.
+- **Switched off in the middle of an outbreak:** people already ill stay ill, and someone who doesn't show it yet never falls ill.
+
+**Contagion limits outbreaks by colony size**, and the player can change that in its options. At its normal setting, spreading drops to about a tenth once 1 person is ill in a colony of up to 5, 2 in one of 6 or 7, 3 in one of 8 or 9, and 4 in one of 10. We keep that: at our difficulty it protects small colonies. It also means the option does little in a colony of 5 or fewer, which the mod page and the playtest instructions should say.
 
 ## 8. Other authors' work
 

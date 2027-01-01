@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The contagious option (PRD 7.3): describes the infection to the Contagion mod, which does the
+	     spreading. Applied only with the option on and Contagion active. No seeders, so the infection
+	     never starts by itself or arrives with visitors. The numbers are suggested ones (question 7). -->
+	<Operation Class="NecronoidImmunity.PatchOperationContagious">
+		<!-- Only a def that has no description yet, in case Contagion adds its own. -->
+		<operation Class="PatchOperationConditional">
+			<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"][not(modExtensions/li[@Class="Contagion.TransmissionProfile"])]</xpath>
+			<match Class="PatchOperationAddModExtension">
+				<xpath>Defs/HediffDef[defName="Necronoid_InfectionOne"][not(modExtensions/li[@Class="Contagion.TransmissionProfile"])]</xpath>
+				<value>
+					<li Class="Contagion.TransmissionProfile">
+						<incubationDays>1.0</incubationDays>
+						<pendingWindowDays>15</pendingWindowDays>
+						<immunityDurationDays>15</immunityDurationDays>
+						<affectsHumans>true</affectsHumans>
+						<affectsAnimals>true</affectsAnimals>
+						<crossSpeciesTransmissionFactor>0.5</crossSpeciesTransmissionFactor>
+						<dangerWeight>1.5</dangerWeight>
+						<spreadSuppressionScale>1.0</spreadSuppressionScale>
+						<incubationInfectivityCurve>
+							<points>
+								<li>(0.0, 0.0)</li>
+								<li>(1.0, 0.2)</li>
+							</points>
+						</incubationInfectivityCurve>
+						<activeInfectivityCurve>
+							<points>
+								<li>(0.00, 0.3)</li>
+								<li>(0.33, 1.0)</li>
+								<li>(1.00, 1.0)</li>
+							</points>
+						</activeInfectivityCurve>
+						<vectors>
+							<li Class="Contagion.Vector_Proximity">
+								<baseChancePerCheck>0.004</baseChancePerCheck>
+								<maxRange>4</maxRange>
+								<distanceFalloffRate>0.45</distanceFalloffRate>
+								<outdoorFactor>0.5</outdoorFactor>
+								<maskTargetEffectiveness>0.6</maskTargetEffectiveness>
+								<maskSourceEffectiveness>0.5</maskSourceEffectiveness>
+							</li>
+							<li Class="Contagion.Vector_Social">
+								<baseChancePerInteraction>0.02</baseChancePerInteraction>
+								<outdoorFactor>0.8</outdoorFactor>
+								<maskTargetEffectiveness>0.6</maskTargetEffectiveness>
+								<maskSourceEffectiveness>0.5</maskSourceEffectiveness>
+							</li>
+						</vectors>
+						<outbreakNotification>FirstCase</outbreakNotification>
+					</li>
+				</value>
+			</match>
+		</operation>
+	</Operation>
+</Patch>
