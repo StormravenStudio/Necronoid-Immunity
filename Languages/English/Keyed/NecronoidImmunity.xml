@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<NI_Title>Necronoid Immunity</NI_Title>
+	<NI_Title>Army of Fetid Corpses: Tweaks</NI_Title>
 	<NI_RarerRaids>Rarer swarm raids</NI_RarerRaids>
 	<NI_RarerRaidsExplanation>The five Fetid Corpses swarm raids come less often, and none of them soon after another. Turn this off to get the original raids back.</NI_RarerRaidsExplanation>
 	<NI_ImmunitySpeed>Immunity speed: {0}%</NI_ImmunitySpeed>

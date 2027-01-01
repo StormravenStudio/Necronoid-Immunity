@@ -1,4 +1,4 @@
-# Necronoid Immunity
+# Army of Fetid Corpses: Tweaks
 
 A small RimWorld mod that lets colonists survive the Necronoid infection from The Army Of Fetid Corpses (Continued) without the vaccine.
 
@@ -10,7 +10,7 @@ It also makes that mod's five swarm raids come less often.
 
 ## Options
 
-Under Options, Mod settings, Necronoid Immunity. A change applies at once, without restarting, except for the contagious option.
+Under Options, Mod settings, Army of Fetid Corpses: Tweaks. A change applies at once, without restarting, except for the contagious option.
 
 - **Rarer swarm raids** (on by default). The five swarm raids of Fetid Corpses (necronoid horde, necronoid drop, howling spiders, wendigos and chupacabras) come less often, and none of them soon after another. Normal raids don't hold them back. Turn it off to get the original raids back.
 - **Immunity speed** (20% to 200%, 50% by default). How fast an infected colonist builds immunity, including those already infected. At 50%, only good tending saves a colonist. From about 140% even an untended colonist can survive with luck. At 20% it takes a very good doctor, better medicine or the vaccine.
@@ -31,6 +31,10 @@ The mod can be added to a running colony. Before removing it, cure anyone who is
 
 ## Credits
 
-The infection and everything around it belong to The Army Of Fetid Corpses, continued by Zaljerem. This mod includes none of its files.
+This is a separate add-on for The Army Of Fetid Corpses (Continued), not made by its authors. The infection and everything around it belong to that mod, and this one includes none of its files.
+
+- Original mod by [BlackMarket420](https://steamcommunity.com/workshop/filedetails/?id=3046752480)
+- Continued by [FerrisCG](https://steamcommunity.com/sharedfiles/filedetails/?id=3258618997)
+- Current version, [The Army Of Fetid Corpses (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3597124120), by Zaljerem
 
 Built with the help of Claude (Anthropic).

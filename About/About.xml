@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ModMetaData>
   <packageId>stormravenstudio.necronoidimmunity</packageId>
-  <name>Necronoid Immunity</name>
+  <name>Army of Fetid Corpses: Tweaks</name>
   <author>Stormraven Studios</author>
   <modVersion>0.1.0</modVersion>
   <supportedVersions>
@@ -19,7 +19,14 @@ Options, under Mod settings: turn the rarer swarm raids off to get the original 
 
 With the Contagion mod, you can also make the infection contagious: someone who has it can pass it to people and animals nearby. This option is off by default and a change needs a game restart. Contagion limits outbreaks in small colonies, so it does little with 5 colonists or fewer.
 
-Requires The Army Of Fetid Corpses (Continued). Contagion is optional. No DLC needed.</description>
+Requires The Army Of Fetid Corpses (Continued). Contagion is optional. No DLC needed.
+
+This is a separate add-on for The Army Of Fetid Corpses (Continued). It is not made by that mod's authors.
+
+Credits:
+Original mod by BlackMarket420: https://steamcommunity.com/workshop/filedetails/?id=3046752480
+Continued by FerrisCG: https://steamcommunity.com/sharedfiles/filedetails/?id=3258618997
+Current version, The Army Of Fetid Corpses (Continued), by Zaljerem: https://steamcommunity.com/sharedfiles/filedetails/?id=3597124120</description>
   <modDependencies>
     <li>
       <packageId>zal.taofc</packageId>
