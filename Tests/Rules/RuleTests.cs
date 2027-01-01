@@ -65,6 +65,32 @@ namespace RuleTests
         [Case("R31")]
         static void FullGain() => Speed(100, 100, 0.35);
 
+        // The contagious option
+
+        [Case("R32")]
+        static void ContagiousOffByDefault() =>
+            Check.True(!new NecronoidImmunitySettings().contagious, "contagious should be off");
+
+        [Case("R33")]
+        static void ResetTurnsContagiousOff()
+        {
+            var settings = new NecronoidImmunitySettings { contagious = true };
+            settings.ResetToDefaults();
+            Check.True(!settings.contagious, "contagious should be off after reset");
+        }
+
+        [Case("R34")]
+        static void OnWithContagion() => Check.True(Contagious.Added(true, true), "should be added");
+
+        [Case("R35")]
+        static void OnWithoutContagion() => Check.True(!Contagious.Added(true, false), "should not be added");
+
+        [Case("R36")]
+        static void OffWithContagion() => Check.True(!Contagious.Added(false, true), "should not be added");
+
+        [Case("R37")]
+        static void OffWithoutContagion() => Check.True(!Contagious.Added(false, false), "should not be added");
+
         // Swarm raids, switch on
 
         [Case("R17")]
