@@ -24,17 +24,21 @@ namespace NecronoidImmunity.Steps
     {
         private const string HarmonyId = "stormravenstudio.necronoidimmunity.steps";
         private const int DrawFrames = 5;
+        private const string ContagionPackageId = "CheaterEater.Contagion";
 
         private static bool watching;
         private static bool drawingPage;
 
         // What the page drew.
         private static bool? checkboxShown;
+        private static bool? contagiousShown;
+        private static bool contagiousDisabled;
         private static float? sliderShown;
         private static readonly HashSet<string> Texts = new HashSet<string>();
 
         // What to do to the page the next time it draws.
         private static bool clickCheckbox;
+        private static bool clickContagious;
         private static float? dragTo;
 
         /// <summary>The options file as it was before the scenario; null if there was none.</summary>
@@ -44,6 +48,7 @@ namespace NecronoidImmunity.Steps
         /// <summary>The options the game held when the file was kept.</summary>
         private static bool raidsBefore;
         private static int speedBefore;
+        private static bool contagiousBefore;
 
         private static NecronoidImmunitySettings readBack;
 
@@ -53,6 +58,7 @@ namespace NecronoidImmunity.Steps
             return OnMain(() =>
             {
                 clickCheckbox = false;
+                clickContagious = false;
                 dragTo = null;
                 readBack = null;
                 if (watching)
@@ -80,6 +86,7 @@ namespace NecronoidImmunity.Steps
                 // Defs stay changed across save loads, so later scenarios get the player's options back.
                 NecronoidImmunityMod.Settings.rarerSwarmRaids = raidsBefore;
                 NecronoidImmunityMod.Settings.immunitySpeedPercent = speedBefore;
+                NecronoidImmunityMod.Settings.contagious = contagiousBefore;
                 DefSettings.Apply();
             });
         }
@@ -107,7 +114,8 @@ namespace NecronoidImmunity.Steps
                 NecronoidImmunitySettings settings = NecronoidImmunityMod.Settings;
                 NecronoidImmunitySettings defaults = new NecronoidImmunitySettings();
                 ctx.Require(settings.rarerSwarmRaids == defaults.rarerSwarmRaids
-                        && settings.immunitySpeedPercent == defaults.immunitySpeedPercent,
+                        && settings.immunitySpeedPercent == defaults.immunitySpeedPercent
+                        && settings.contagious == defaults.contagious,
                     "the game holds changed options (from the player's file or an earlier step); move "
                     + SettingsFile() + " away and start the game again");
                 KeepFile();
@@ -215,7 +223,126 @@ namespace NecronoidImmunity.Steps
             });
         }
 
+        // --- the contagious option ----------------------------------------------------------------
+
+        [Given("Contagion is running")]
+        public Task ContagionRunning(PickleContext ctx)
+        {
+            return OnMain(() => ctx.Assert(ModsConfig.IsActive(ContagionPackageId), "Contagion is not active"));
+        }
+
+        [Given("Contagion is not running")]
+        public Task ContagionNotRunning(PickleContext ctx)
+        {
+            return OnMain(() => ctx.Assert(!ModsConfig.IsActive(ContagionPackageId), "Contagion is active"));
+        }
+
+        [Given("the game holds the contagious option {word}")]
+        public Task Holds(PickleContext ctx, string word)
+        {
+            return OnMain(() =>
+            {
+                bool wanted = OnOrOff(ctx, word);
+                bool held = NecronoidImmunityMod.Settings.contagious;
+                ctx.Assert(held == wanted, "the game holds the option " + (held ? "on" : "off"));
+            });
+        }
+
+        [Then("the options read from the file have the contagious option {word}")]
+        public Task ContagiousFromFile(PickleContext ctx, string word)
+        {
+            return OnMain(() =>
+            {
+                bool wanted = OnOrOff(ctx, word);
+                ctx.Require(readBack != null, "the options file has not been read");
+                ctx.Assert(readBack.contagious == wanted,
+                    "the file has the contagious option " + (readBack.contagious ? "on" : "off"));
+            });
+        }
+
+        /// <summary>No effect on a greyed-out box, as for a player.</summary>
+        [When("I click the contagious checkbox")]
+        public async Task ClickContagious(PickleContext ctx)
+        {
+            await OnMain(() =>
+            {
+                RequireOpen(ctx);
+                clickContagious = true;
+            });
+            await Redraw(ctx);
+            await OnMain(() => ctx.Assert(!clickContagious, "the contagious checkbox was not drawn again"));
+            await Redraw(ctx);
+        }
+
+        [Then("the options page shows the contagious checkbox {word}")]
+        public Task ShowsContagious(PickleContext ctx, string word)
+        {
+            return OnMain(() =>
+            {
+                bool wanted = OnOrOff(ctx, word);
+                RequireContagiousDrawn(ctx);
+                ctx.Assert(contagiousShown == wanted,
+                    "the contagious checkbox is " + (contagiousShown == true ? "on" : "off"));
+            });
+        }
+
+        [Then("the contagious checkbox is greyed out")]
+        public Task GreyedOut(PickleContext ctx)
+        {
+            return OnMain(() =>
+            {
+                RequireContagiousDrawn(ctx);
+                ctx.Assert(contagiousDisabled, "the contagious checkbox can be clicked");
+            });
+        }
+
+        [Then("the contagious checkbox is not greyed out")]
+        public Task NotGreyedOut(PickleContext ctx)
+        {
+            return OnMain(() =>
+            {
+                RequireContagiousDrawn(ctx);
+                ctx.Assert(!contagiousDisabled, "the contagious checkbox is greyed out");
+            });
+        }
+
+        [Then("the options page shows the text {string}")]
+        public Task ShowsText(PickleContext ctx, string key)
+        {
+            return OnMain(() =>
+            {
+                string text = Keyed(ctx, key);
+                ctx.Assert(Texts.Contains(text), $"no text \"{text}\"; drawn: {string.Join("; ", Texts)}");
+            });
+        }
+
+        [Then("the options page does not show the text {string}")]
+        public Task DoesNotShowText(PickleContext ctx, string key)
+        {
+            return OnMain(() =>
+            {
+                string text = Keyed(ctx, key);
+                ctx.Assert(!Texts.Contains(text), $"the page shows \"{text}\"");
+            });
+        }
+
         // --- helpers ------------------------------------------------------------------------------
+
+        /// <summary>The translation of a key on the open page. A missing key is broken setup, or
+        /// "does not show" would pass for any misspelling.</summary>
+        private static string Keyed(PickleContext ctx, string key)
+        {
+            RequireOpen(ctx);
+            ctx.Require(Texts.Count > 0, "the options page did not draw any text");
+            ctx.Require(key.CanTranslate(), "no translation for " + key);
+            return key.Translate();
+        }
+
+        private static void RequireContagiousDrawn(PickleContext ctx)
+        {
+            RequireOpen(ctx);
+            ctx.Require(contagiousShown.HasValue, "the contagious checkbox was not drawn");
+        }
 
         private static Task OnMain(Action work)
         {
@@ -264,6 +391,7 @@ namespace NecronoidImmunity.Steps
             fileBefore = File.Exists(path) ? File.ReadAllBytes(path) : null;
             raidsBefore = NecronoidImmunityMod.Settings.rarerSwarmRaids;
             speedBefore = NecronoidImmunityMod.Settings.immunitySpeedPercent;
+            contagiousBefore = NecronoidImmunityMod.Settings.contagious;
             fileKept = true;
         }
 
@@ -274,6 +402,7 @@ namespace NecronoidImmunity.Steps
             await OnMain(() =>
             {
                 checkboxShown = null;
+                contagiousShown = null;
                 sliderShown = null;
                 Texts.Clear();
             });
@@ -291,7 +420,8 @@ namespace NecronoidImmunity.Steps
             harmony.Patch(
                 AccessTools.Method(typeof(NecronoidImmunityMod), nameof(NecronoidImmunityMod.DoSettingsWindowContents)),
                 prefix: Own(nameof(PageStarts)), finalizer: Own(nameof(PageEnds)));
-            harmony.Patch(Called(() => new Listing_Standard().CheckboxLabeled("", ref flag, null, 0f, 1f)),
+            // Both boxes come through here: the listing's checkbox draws with it too.
+            harmony.Patch(Called(() => Widgets.CheckboxLabeled(default(Rect), "", ref flag, false, null, null, false, false)),
                 prefix: Own(nameof(CheckboxDrawn)));
             harmony.Patch(Called(() => Widgets.HorizontalSlider(default(Rect), 0f, 0f, 1f, false, null, null, null, -1f)),
                 prefix: Own(nameof(SliderDrawn)), postfix: Own(nameof(SliderMoved)));
@@ -315,12 +445,30 @@ namespace NecronoidImmunity.Steps
             {
                 return;
             }
-            if (clickCheckbox)
+            // (rect, label, ref checkOn, disabled, ...), told apart by the label.
+            string label = (string)__args[1];
+            if (label == (string)"NI_RarerRaids".Translate())
             {
-                clickCheckbox = false;
-                __args[1] = !(bool)__args[1];
+                if (clickCheckbox)
+                {
+                    clickCheckbox = false;
+                    __args[2] = !(bool)__args[2];
+                }
+                checkboxShown = (bool)__args[2];
             }
-            checkboxShown = (bool)__args[1];
+            else if (label == (string)"NI_Contagious".Translate())
+            {
+                contagiousDisabled = (bool)__args[3];
+                if (clickContagious)
+                {
+                    clickContagious = false;
+                    if (!contagiousDisabled)
+                    {
+                        __args[2] = !(bool)__args[2];
+                    }
+                }
+                contagiousShown = (bool)__args[2];
+            }
         }
 
         private static void SliderDrawn(object[] __args)
