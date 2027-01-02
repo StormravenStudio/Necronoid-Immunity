@@ -110,7 +110,7 @@ At release, the mod page should explain how deadly the normal setting is, what h
 
 ### 7.3 Contagious (on/off, off by default, needs the Contagion mod)
 
-Added 2027-01-01 (change request C3, approved by the owner). **Built and tested on 2027-01-01 with the suggested numbers.** The numbers marked (Q7) are our suggestion and wait for the customer's answer.
+Added 2027-01-01 (change request C3, approved by the owner). **Built and tested on 2027-01-01 with the suggested numbers.** The customer accepted the suggested numbers on 2027-01-02 (question 7).
 
 With it on, someone with the infection can pass it to people and animals nearby. The spreading is done by the Contagion mod (`CheaterEater.Contagion`): we only describe the infection to it, the way that mod lets other mods do. Without Contagion the option is greyed out and says what it needs.
 
@@ -118,10 +118,10 @@ With it on, someone with the infection can pass it to people and animals nearby.
 
 | | Suggested | Contagion's flu |
 |---|---|---|
-| Chance per check (120 a day) right next to someone ill, before distance (Q7) | 0.4%, up to 4 cells away | 2%, up to 10 cells, and through the room's air |
-| Chance per conversation (Q7) | 2% | 10% |
+| Chance per check (120 a day) right next to someone ill, before distance | 0.4%, up to 4 cells away | 2%, up to 10 cells, and through the room's air |
+| Chance per conversation | 2% | 10% |
 | Time before the infection shows | 1 day | 1 day |
-| Safe from catching it again after recovering (Q7) | 15 days | 30 days |
+| Safe from catching it again after recovering | 15 days | 30 days |
 | Between people and animals | half the chance | no |
 | Starts by itself | never | yes |
 
