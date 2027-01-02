@@ -20,6 +20,6 @@ The design and what was checked in the game are in [PRD.md](PRD.md), section 7.3
 
 Passed on 2027-01-01: 37 rule cases; the mod's own 11 scenarios without Contagion, and its load and look scenarios with it; in the local harness 9 with the option on, 5 with it off, 2 with Contagion removed, and the 21 earlier ones with Contagion, with the balance patch and without either. Look check: the option's five page states all read correctly.
 
-## Phase 3: numbers (waits for question 7)
+## Phase 3: numbers
 
-- [ ] T11 Put the customer's answer into `Patches/Contagious.xml`, PRD 7.3 and the tests.
+- [x] T11 The customer's answer (2027-01-02): use the suggested values. `Patches/Contagious.xml` and the tests already have them; PRD 7.3 updated.
